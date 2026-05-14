@@ -1,0 +1,32 @@
+/**
+ * cinematic.css
+ *
+ * Specific CSS enhancements for the cinematic components.
+ * Kept separate from globals to maintain modularity.
+ */
+
+/* Add a dark gradient to the bottom of each scene panel to ground it */
+.scene-panel::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 180px;
+  background: linear-gradient(180deg, transparent, rgba(6, 7, 11, 0.58));
+}
+
+/* Hardware accelerate elements animated by GSAP */
+.scene-panel img,
+.scene-panel [data-card],
+.scene-panel [data-bloom],
+.scene-panel [data-mist],
+.scene-panel [data-cloud],
+.scene-panel [data-shimmer],
+.scene-panel [data-particle],
+.scene-panel [data-star] {
+  will-change: transform, opacity;
+}
+
+/* Optimize rendering for the content grid */
+.scene-panel [data-content] {
+  contain: layout paint;
+}
